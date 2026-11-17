@@ -2,9 +2,15 @@
 
 Record notable changes to the reusable template. Target-specific audit results belong in that audit workspace's session log and findings, not here.
 
-## Unreleased
+## 0.3.0 — 2026-11-17
 
-_No entries yet._
+### Changed
+- Restructure `SCOPE.md` around a per-activity authorization matrix with stable `AUTH-###` records for source research, local tests/forks, remote non-production tests, production reads, and production writes.
+- Require production read grants to identify exact assets, methods, caller identity, data boundary/retention, provider terms, rate/volume limits, and stop conditions; public visibility or generic read-only status no longer implies permission.
+- Separate target/bounty eligibility from permission to perform an activity; clarify that user approval, credentials, related deployments, and third-party labels do not expand target scope.
+- Clarify that deployed-code, oracle, or third-party testing exclusions still apply when reproducing through a local fork.
+- Add append-only scope-change records and make unresolved authorization block only the affected activity.
+- Align `AGENTS.md`, `README.md`, PoC guidance, architecture notes, and evidence manifests with the scope authorization model; each run now cites its authorization record and exact limits.
 
 ## 0.2.0 — 2026-11-12
 

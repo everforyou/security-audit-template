@@ -9,13 +9,22 @@ target:
   artifact_digest: null # Add a digest when the target is an image/package/artifact.
 
 authorization:
-  scope_reference: "TODO — SCOPE.md standing user approval for local/public-read work, or verified target-program permission for remote active work"
-  written_reference: "TODO — actual program/engagement grant and date for remote active testing; not applicable for isolated local/public reads"
-  applicable_limits: "TODO"
+  record_id: "TODO — AUTH-### from SCOPE.md"
+  activity_class: "TODO — public source research, local test, RPC-backed fork, remote non-production, or production read-only"
+  permission_status: "TODO — allowed, conditional, pending, prohibited, or not applicable"
+  scope_reference: "TODO — SCOPE.md authorization row and subsection"
+  controlling_source_and_checked_date: "TODO — official program/engagement source and date; workspace-owner permission alone is not target authorization"
+  written_reference: "TODO — exact written grant and date, or not applicable for a locally permitted test"
+  exact_asset_and_version: "TODO — address/resource/repository plus chain/environment and exact revision"
+  methods_or_actions: ["TODO — exact RPC method, function signature, event/topic, storage slot, route, or local test action"]
+  identity_and_role: "TODO — anonymous/synthetic role label; never include credentials"
+  data_boundary_and_retention: "TODO — exact fields allowed to access/retain and fields to discard; no real user data"
+  provider_terms_and_rate_limits: "TODO — provider, terms URL, applicable method/rate/range limits, or not applicable offline"
+  operational_limits_and_stop_conditions: "TODO — request/test budget, concurrency, stop triggers, cleanup; or not applicable"
 
 environment:
-  type: "TODO — local, offline/RPC-backed fork, private/shared target testnet, target test/staging, or explicitly authorized production read-only"
-  asset_reference: "TODO — exact authorized asset or SCOPE.md alias; no secrets"
+  type: "TODO — local offline build/test, local fork, target testnet/staging, or exact production read-only query"
+  asset_reference: "TODO — exact authorized asset and SCOPE.md record ID; no secrets"
   identity_roles: ["TODO — role labels only"]
 
 test:

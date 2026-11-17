@@ -7,7 +7,9 @@
 ## Prerequisites
 - Target version / commit: TODO
 - Coverage-plan case IDs: TODO
-- Standing user approval for isolated local cases; actual target authorization for remote active cases, plus limits: TODO / not applicable for local-only cases
+- SCOPE.md authorization record ID(s): TODO / not applicable for local-only cases
+- Exact permission basis and applicable program restrictions: TODO
+- For remote reads/tests: exact asset, method/action, identity, data boundary, provider terms/limits, stop and cleanup: TODO / not applicable for local-only cases
 - Environment and required test roles: TODO
 - Dependencies and versions: TODO
 

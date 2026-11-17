@@ -1,60 +1,127 @@
-# Engagement scope — complete for each target
+# Engagement scope and authorization record
 
-## Authorization
-- Engagement type (bug bounty / client audit / own project): TODO
-- Authorization or program URL / written agreement: TODO
-- Rules last checked (YYYY-MM-DD): TODO
-- Submission and disclosure channel: TODO
-- Embargo / confidentiality rules: TODO
-- Severity rubric: TODO
-- Program eligibility, known-issue, and minimum proof/report requirements: TODO
+Complete this file for **one target**. It is the only source of truth for target identity, applicable rules, exclusions, remote permissions, operational limits, and user-granted exceptions. Keep the source and date for every permission claim. A blank, `TODO`, inferred, or stale entry is not authorization.
 
-## Exact target version
-- Repository / package / image / artifact URL: TODO
-- Full commit SHA / version / image digest: TODO
-- Authorized deployment, domain, endpoint, chain, or environment (if applicable): TODO
-- Language, runtime, and tools: TODO
+## Engagement and authoritative sources
 
-## In scope
-- Code modules, components, hosts, APIs, contracts, and configurations: TODO
+- Target owner / project: TODO
+- Engagement type (public bounty / client audit / own project / other): TODO
+- Official program, written agreement, or owner authorization: TODO
+- Scope, rules, platform, disclosure, and resource URLs: TODO
+- Sources checked and date/time (UTC): TODO
+- Rules version, update date, commit, or saved snapshot: TODO
+- Submission channel, proof requirements, and report format: TODO
+- Confidentiality, embargo, and disclosure conditions: TODO
+- Severity rubric and eligible impacts: TODO
+- Program-known issues, prior audits, and duplicate/root-sharing rules: TODO
+- Scope record status (`verified`, `partial`, or `pending`): TODO
+
+Recheck sources before remote testing and before report submission. Record material changes below; keep old entries so a later reviewer can see what permission applied to each attempt.
+
+## Exact target identity and eligibility
+
+- In-scope project, product, repository, package, service, or asset family: TODO
+- Exact repository/source/artifact and full commit, version, digest, or build ID: TODO
+- Exact deployment identities (domain, IP, chain ID, contract address, account, environment, or resource ID): TODO / not applicable
+- Target-controlled components and interfaces: TODO
+- Dependencies and third-party components: TODO
 - Security boundaries and protected assets: TODO
-- Intended attacker permissions and threat model: TODO
+- Intended attacker capabilities and trust assumptions: TODO
+- Eligible impacts and severity mapping: TODO
+- Proof of concept required and accepted environments: TODO
+- Assets or findings whose eligibility is uncertain: TODO; keep eligibility pending
 
-## Exclusions
-- Explicitly excluded components and vulnerabilities: TODO
-- Known accepted risks or public issues: TODO
+Authorization and bounty eligibility are separate decisions. A user may authorize a read or local test without making an asset bounty-eligible. A listed asset or public address does not, by itself, authorize every method, environment, identity, or data query. Do not infer target ownership or scope from a third-party integration, address label, credential, or deployment coincidence.
 
-## Standing user approval and testing boundaries
+## Exclusions and stop conditions
 
-The workspace owner grants the AI **standing approval to carry out all otherwise-permitted audit research and testing**, without repeated prompts for each tool, hypothesis, role, payload, or test case. This is permission from the workspace owner to operate the research workflow, **not a grant of access to third-party assets**. The bounty program or engagement still determines which remote targets and activities are authorized.
+- Explicitly excluded assets, roles, methods, impacts, token/configuration classes, and report roots: TODO
+- Known accepted risks, public issues, and program-withheld roots: TODO
+- Testing restrictions (for example deployed-code, oracle, third-party, denial-of-service, or account limits): TODO / none only after checking
+- Stop conditions, cleanup/rollback expectations, and incident contact: TODO
+- Data that must not be accessed or retained: TODO
 
-**Proceed immediately without per-test approval:**
-- Inspect legitimately available source, bytecode, public architecture, published audit reports, and public on-chain state.
-- Build, execute, instrument, mutate, fuzz, and test authorized local copies in disposable, researcher-controlled environments, including emulators, private local testnets, local forks, synthetic identities/assets, and exploit chains that remain isolated. Keep the audited baseline under `target/` unchanged and observe local resource caps.
-- Read publicly available blockchain state through published RPC or explorer interfaces within provider terms and reasonable rate limits; this is data retrieval, **not permission to attack or stress the RPC provider or deployed protocol**.
+Apply each restriction at its full stated breadth. If one activity is excluded or ambiguous, hold that activity only and continue independent source review, local work, and other permitted cases. Do not reinterpret a prohibition as permission because the same behavior can be reproduced in a fork.
 
-**Remote non-production targets:** A public/shared testnet, staging service, or other target-operated endpoint may be actively tested only when the current official program or a written engagement authorizes that **asset and activity**. Once verified in this file, do not request redundant user approval for every test method or case. Respect program exclusions, service terms, rates, stop conditions, and third-party boundaries. When the remote grant is missing or unclear, hold that remote activity only; continue local/source-based investigation.
+## Authorization model
 
-**Production:** Public, nonsensitive read-only chain queries and source inspection may proceed under lawful access and provider rules. Nonpublic/authenticated production access, user data, and active security probing require separately verified target authorization and data boundaries. **Never broadcast transactions, perform production writes, mutate live state, move real funds, or perform a destructive production action**, even when a PoC proves the same behavior locally. Production approval is not implied by a testnet authorization.
+The workspace owner gives standing approval to conduct the audit **within the permissions recorded here and the target program's or engagement's rules**. This avoids redundant per-case prompts after a permission is established. It does not grant access to a third-party target, override a program rule, authorize production mutation, or make a target eligible for a bounty.
 
-For a concrete engagement, record the target, revision, rules, explicit exclusions, operational limits, and remote grant below. Blank or `TODO` fields must not prevent local work but **must not be interpreted as permission for unverified remote tests**.
+Use the broadest testing scope that the controlling sources actually authorize. Do not add narrower limits of your own. Equally, do not fill gaps by inference: name the asset, activity, identity, data boundary, and operational limit needed for that activity. A credential is not permission. A permission for one asset or method does not extend to a related contract, service, provider, or endpoint.
 
-## Remote scope and exception details
+Use these status values in the activity matrix:
 
-Use this section to verify the program/engagement authorization for remote non-production targets and record its conditions. No per-activity matrix or per-case user approval is required after an activity is established as permitted. Preserve the program's wording, use its full authorized breadth, and do not invent narrower restrictions. Blank or `TODO` fields never block local source/fork work or permitted public-state reads, but do not establish permission to actively test a remote target.
+- `allowed` — the controlling source positively permits the named activity under recorded conditions.
+- `conditional` — allowed only after the listed condition is met; do not act before then.
+- `pending` — permission, identity, limit, or rule is unresolved; do not perform that activity yet.
+- `prohibited` — the controlling source excludes the activity or this template forbids it.
+- `not applicable` — explain why the activity does not apply to this target.
 
-- Written authorization reference and date checked: TODO
-- In-scope target and exact version/deployment identity: TODO
-- Program-specific exclusions, methods requiring special approval, or limits beyond the default: TODO / none found after checking current rules
-- Target testnet, staging, and shared non-production environments and their setup: TODO / identify available environments
-- Provider terms, rate limits, and any service-specific restrictions for RPCs/indexers used to access target data: TODO
-- Stop conditions, cleanup, rollback, and emergency contact: TODO
-- Explicitly excluded assets, methods, or impacts: TODO / none found after checking current rules
+### Activity authorization matrix
 
-Ordinary public-chain read-only queries through published interfaces are allowed within provider terms and rate limits without asking the user for per-query approval. Nonpublic or authenticated production reads and active production security testing still require the target owner's explicit authorization with stated assets, methods, data boundaries, and limits. Never access real user data without that authority. Production writes, transactions, real-fund movements, and persistent state changes are prohibited. Credentials do not expand scope or override program exclusions.
+Give each permission a stable record ID (`AUTH-001`, `AUTH-002`, ...). Runs must cite the relevant ID. Add a separate row when the asset, environment, identity, method, data, or limit differs.
 
-If a program-specific restriction or limit affects one remote activity, hold only that activity and continue non-production and other permitted work. Do not test against live users or retrieve or retain real user data. Use synthetic test assets and the least data and state change needed to demonstrate impact.
+| ID | Activity and environment | Status | Exact asset, version, and endpoint | Allowed methods/actions and identity | Data boundary, rate/volume limits, stop/cleanup | Controlling source and checked date |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH-001 | Public program/source/document research | `allowed` for publicly available material under applicable site/service terms; no active probing | TODO | Read named public materials only | Do not collect private/user data; respect provider/site limits | Official source URLs and checked date: TODO |
+| AUTH-002 | Offline source review, build, and isolated local tests | `conditional` — workspace-owner standing approval covers the exact in-scope target source/artifact after identity is established and only where program rules permit | TODO | Local-only source/build/test actions; synthetic roles/assets | No external requests unless separately listed; no production state change | Workspace-owner standing approval plus current program rules: TODO |
+| AUTH-003 | Local fork or local network backed by a remote data provider | `conditional` — verify program treatment of deployed code/oracles/third-party components and provider terms first | TODO | Exact fork methods/actions and local identities: TODO | Provider/rate/block/data limits and cleanup: TODO | Program source and provider terms checked: TODO |
+| AUTH-004 | Target-operated public/shared testnet or staging | `conditional` — use the full test scope the current program/engagement permits for this exact in-scope target and environment; record explicit limits, if any | TODO | TODO | TODO | TODO |
+| AUTH-005 | Production read-only queries | **pending until the read grant below is complete** | TODO | TODO | TODO | TODO |
+| AUTH-006 | Active security testing/probing of production, including non-mutating probes, fuzzing, or exploit sequences | **pending unless the controlling program and written target-owner authorization name the exact activity** | TODO | TODO | TODO | TODO |
+| AUTH-007 | Production writes, transactions, real-fund movement, or persistent state changes | **prohibited** | Any production target | None | Never perform | This template and engagement rules |
+| AUTH-008 | Active testing of third-party services/contracts/assets | **pending unless separately authorized** | TODO | TODO | TODO | Separate owner/program authorization required |
 
-## Prior work
-- Relevant audit reports, advisories, and comparable-incident research (with source/date): TODO
-- Existing issue tracker and known mitigations: TODO
+### Local source work and forks
+
+- Isolated local testing may proceed against the exact in-scope target source or authorized artifact when the current engagement rules do not exclude it. Use synthetic identities/assets, keep the upstream baseline unchanged under `target/`, and put experiments under `poc/` or `scripts/`.
+- Record whether the local case uses source built locally, deployed runtime bytecode, or a fork of live state. A rule prohibiting deployed-code, oracle, or third-party testing applies to the fork too unless the rule explicitly says otherwise. A local harness must not silently make a prohibited dependency the test target; use local mocks where needed.
+- RPC-backed forks still use an external provider. Record its terms, applicable method/rate limits, block/tag, and any data retained. Do not probe or stress the provider.
+- If the source/artifact or environment is missing, mark only that case pending/blocked and continue other authorized work.
+
+### Production read-only authorization — complete for every grant
+
+Production reads are **not authorized by general audit approval alone**. Before each class of production query, record a grant in the matrix and complete the relevant details here. Use exact values; “public state,” “read-only,” or “all getters” is not sufficiently specific.
+
+- Authorization record ID: TODO
+- Grantor and written authorization reference/date: TODO
+- Chain, domain, provider, or production environment: TODO
+- Exact target addresses/resources and why each is in scope for this read: TODO
+- Exact RPC methods, contract functions/signatures, event names/topics, storage slots, and block/tag/range: TODO
+- Caller/from identity and role (use anonymous/zero address where appropriate): TODO
+- Exact fields to retain and fields to discard: TODO
+- Explicitly prohibited data (balances, positions, histories, private/customer records, prices, quotes, or other): TODO
+- Provider terms URL and published per-method request/rate/concurrency/range limits: TODO
+- Planned request count/rate and stop condition if a limit/error is reached: TODO
+- Source and date establishing target identity and applicable scope: TODO
+
+Query only the named assets and methods. Do not add a second method to discover a first method's result unless that method is separately listed. Do not retain real user data. If the provider publishes no applicable rate limit or its terms are unclear, hold reads through that provider until a compliant source or clarified limit is recorded.
+
+This read grant does not authorize active security probing, fuzzing, exploit simulation, transaction submission, state overrides, or calls to third-party/oracle contracts unless a separate activity record expressly permits them and the current program allows them.
+
+### Remote non-production authorization — complete for every environment
+
+- Authorization record ID: TODO
+- Current program rule or written target-owner grant permitting active tests: TODO
+- Exact testnet/staging/shared target, chain/domain, version, and setup: TODO
+- Permitted methods, test actions, roles, accounts, and synthetic-data boundaries: TODO
+- Request/gas/volume limits, concurrency, schedule, and provider terms: TODO
+- State reset, cleanup/rollback, stop conditions, and incident contact: TODO
+- Explicitly excluded routes, providers, third-party systems, or user data: TODO
+
+Confirm that a remote testnet or staging environment is the exact in-scope target and that the current rules permit the activity. Apply the full scope the program allows; do not require an extra per-test or per-method grant when the current program already authorizes it. A shared service or third-party asset outside that target scope still needs its own explicit authorization. Once the scope is confirmed and recorded, proceed within it without asking for approval for each test case.
+
+### User-granted exceptions and scope changes
+
+Record each later user grant or scope change as an append-only entry. A grant must name the exact target/asset, activity/methods, identity, data boundary, environment, limits, duration or query count, and any provider terms needed. Do not silently replace an older grant. User authorization cannot override a bounty exclusion, third-party boundary, provider terms, or the production-write prohibition.
+
+| Date/time UTC | Grantor/source | Exact asset and activity | Identity and data boundary | Limits/expiry | Added record ID | Effect on prior record |
+| --- | --- | --- | --- | --- | --- | --- |
+| TODO | TODO | TODO | TODO | TODO | TODO | TODO |
+
+## Prior work and session references
+
+- Relevant audits, advisories, comparable incidents, and source/date: TODO
+- Existing issue tracker, mitigations, and program known issues: TODO
+- Current audit checkpoint: [research/STATUS.md](research/STATUS.md)
+- Historical audit sessions: [research/SESSION_LOG.md](research/SESSION_LOG.md)

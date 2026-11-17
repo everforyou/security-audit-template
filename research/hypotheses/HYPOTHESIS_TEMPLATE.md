@@ -4,6 +4,7 @@ Copy to research/hypotheses/H-###.md and assign a never-reused ID in [the index]
 
 - **Priority / technical status:** TODO
 - **Target commit, deployed version and relevant environment:** TODO
+- **Authorization record IDs for proposed cases:** TODO (cite `AUTH-###` entries in SCOPE.md; pending permission blocks only that case)
 - **Component, entry point and code locations:** TODO
 - **Falsifiable hypothesis:** TODO
 - **Attacker-controlled action/input and privileges:** TODO
@@ -32,11 +33,11 @@ These are local assessments, not program decisions. Missing records or web acces
 
 Before testing, enumerate the conditions that could change this mechanism's outcome: material roles/permissions, entry points, boundary/empty/duplicate/reordered inputs, initialization/lifecycle state, concurrency/retries/partial failure, dependency/configuration versions, and local versus deployment-specific conditions. Mark a dimension not applicable **with a code-based reason** rather than silently omitting it. Use controls to demonstrate that the harness reaches the intended operation.
 
-| Case | Attacker role / entry point | Input / state / configuration | Exact environment/version | Expected result and control | Status | Run ID(s) or gap |
-| --- | --- | --- | --- | --- | --- | --- |
-| C-01 | TODO | TODO | TODO | TODO | planned | TODO |
+| Case | Attacker role / entry point | Input / state / configuration | Exact environment/version | SCOPE authorization ID | Expected result and control | Status | Run ID(s) or gap |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C-01 | TODO | TODO | TODO | TODO | TODO | planned | TODO |
 
-Case status: **planned**, **supports**, **counterevidence**, **inconclusive**, **blocked**, or **not applicable**. Supports/counterevidence describe observations about a *mechanism*, not final bounty eligibility. Invalid harness, missing fixtures, or setup failures are inconclusive, not counterevidence. If only a remote case is blocked, finish meaningful permitted local cases.
+Case status: **planned**, **supports**, **counterevidence**, **inconclusive**, **blocked**, or **not applicable**. Supports/counterevidence describe observations about a *mechanism*, not final bounty eligibility. Invalid harness, missing fixtures, or setup failures are inconclusive, not counterevidence. Missing/unclear authorization blocks that activity only; finish meaningful permitted local or other cases. Use **out of scope** only for a written target/program exclusion, not for a permission gap.
 
 ## PoC and evidence attempts
 
