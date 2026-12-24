@@ -35,7 +35,13 @@ Before testing, enumerate the conditions that could change this mechanism's outc
 
 | Case | Attacker role / entry point | Input / state / configuration | Exact environment/version | SCOPE authorization ID | Expected result and control | Status | Run ID(s) or gap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C-01 | TODO | TODO | TODO | TODO | TODO | planned | TODO |
+| C-01 | Primary attacker path / lowest privileged role | Target triggering input or sequence | Local isolated build | AUTH-002 | Observe whether invariant breaks | planned | TODO |
+| C-02 | Control / negative reachability case | Known-safe / authorized baseline input | Local isolated build | AUTH-002 | Proves harness reaches intended path and guard executes | planned | TODO |
+| C-03 | Boundary, empty, overflow, encoding & duplicate inputs | Zero, min/max, rounding, malformed encoding, replay | Local isolated build | AUTH-002 | Check parsing, arithmetic, and uniqueness invariants | planned | TODO |
+| C-04 | Initialization, lifecycle, upgrade & config variants | Uninitialized, paused, migrated, alternate flags/versions | Local isolated build | AUTH-002 | Check behavior across state and config transitions | planned | TODO |
+| C-05 | Ordering, concurrency, retries & partial failure | Reentrancy, race, out-of-order calls, error rollback | Local isolated build | AUTH-002 | Verify atomicity, locking, and idempotency | planned | TODO |
+| C-06 | Property-based / stateful fuzzing & multi-step chain | Long randomized sequence or chained low-impact primitives | Local isolated build | AUTH-002 | Stress conservation, auth, and cross-component invariants | planned | TODO |
+| C-07 | External dependency / deployment assumption check | Synthetic mock locally (or fork/staging if authorized) | Local mock / AUTH-003 / AUTH-004 | AUTH-002 | Flag any gap a local-only mock cannot settle | planned | TODO |
 
 Case status: **planned**, **supports**, **counterevidence**, **inconclusive**, **blocked**, or **not applicable**. Supports/counterevidence describe observations about a *mechanism*, not final bounty eligibility. Invalid harness, missing fixtures, or setup failures are inconclusive, not counterevidence. Missing/unclear authorization blocks that activity only; finish meaningful permitted local or other cases. Use **out of scope** only for a written target/program exclusion, not for a permission gap.
 

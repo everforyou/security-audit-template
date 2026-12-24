@@ -2,6 +2,19 @@
 
 Record notable changes to the reusable template. Target-specific audit results belong in that audit workspace's session log and findings, not here.
 
+## 0.4.0 — 2026-12-24
+
+### Added
+- Add a lightweight React, TypeScript, and Express workspace (`server.ts` and `src/`) for viewing and editing `SCOPE.md`, `research/STATUS.md`, hypotheses, findings, submission templates, and workspace files directly in the browser on port 3000.
+- Add safe API support for preparing timestamped evidence runs via `scripts/new-evidence-run.sh` while locking finalized manifests against modification.
+- Add a canonical **Maximum-depth local testing techniques** catalog in `SCOPE.md` and surface enabled `AUTH-002` testing modes on the Checkpoint and Scope views.
+- Add a local testing methods checklist to `poc/POC_README_TEMPLATE.md` and recommended local testing techniques to `poc/README.md`.
+
+### Changed
+- Enable full-spectrum non-destructive local testing by default under `AUTH-002` in `SCOPE.md` and `AGENTS.md` (static/taint analysis, unit/integration harnesses, boundary/encoding/duplicate inputs, property-based and stateful invariant fuzzing, concurrency/ordering/failure injection, differential/lifecycle testing, synthetic multi-step exploit chains, and synthetic mock fallbacks) while keeping production writes, real-fund movement, unauthorized third-party testing, and unapproved production queries gated.
+- Pre-populate `research/hypotheses/HYPOTHESIS_TEMPLATE.md` with structured coverage dimensions `C-01` through `C-07` so every new candidate starts with a full-breadth test plan.
+- Update `research/architecture.md` to emphasize full-path attack-surface inventorying and immediate local mock fallbacks when external dependencies are restricted.
+
 ## 0.3.0 — 2026-11-17
 
 ### Changed

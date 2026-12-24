@@ -14,8 +14,17 @@
 - Dependencies and versions: TODO
 
 ## Cases and expected results
-- For each material coverage-plan case, list its role, entry point, input/state/configuration condition, environment, expected result, and linked run ID(s): TODO
+- For each material coverage-plan case (`C-01`..`C-07`), list its role, entry point, input/state/configuration condition, environment, expected result, and linked run ID(s): TODO
 - Control / negative case demonstrating harness reachability or guard behavior: TODO
+
+## Local testing methods checklist
+- [ ] Static / dataflow trace confirmed exact guard and sink lines
+- [ ] Unit / integration reproduction with positive & negative control cases
+- [ ] Boundary, zero/max, rounding, encoding, and duplicate/replay inputs tested
+- [ ] Lifecycle, initialization, role-matrix, and config variants tested
+- [ ] Ordering, concurrency, reentrancy, retry, and partial-failure paths tested
+- [ ] Property-based / stateful invariant fuzzing or multi-step chain explored
+- [ ] Excluded or external dependencies mocked locally with assumptions noted
 
 ## Setup and run
 1. TODO

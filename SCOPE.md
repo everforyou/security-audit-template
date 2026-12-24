@@ -63,14 +63,27 @@ Give each permission a stable record ID (`AUTH-001`, `AUTH-002`, ...). Runs must
 
 | ID | Activity and environment | Status | Exact asset, version, and endpoint | Allowed methods/actions and identity | Data boundary, rate/volume limits, stop/cleanup | Controlling source and checked date |
 | --- | --- | --- | --- | --- | --- | --- |
-| AUTH-001 | Public program/source/document research | `allowed` for publicly available material under applicable site/service terms; no active probing | TODO | Read named public materials only | Do not collect private/user data; respect provider/site limits | Official source URLs and checked date: TODO |
-| AUTH-002 | Offline source review, build, and isolated local tests | `conditional` — workspace-owner standing approval covers the exact in-scope target source/artifact after identity is established and only where program rules permit | TODO | Local-only source/build/test actions; synthetic roles/assets | No external requests unless separately listed; no production state change | Workspace-owner standing approval plus current program rules: TODO |
-| AUTH-003 | Local fork or local network backed by a remote data provider | `conditional` — verify program treatment of deployed code/oracles/third-party components and provider terms first | TODO | Exact fork methods/actions and local identities: TODO | Provider/rate/block/data limits and cleanup: TODO | Program source and provider terms checked: TODO |
-| AUTH-004 | Target-operated public/shared testnet or staging | `conditional` — use the full test scope the current program/engagement permits for this exact in-scope target and environment; record explicit limits, if any | TODO | TODO | TODO | TODO |
+| AUTH-001 | Public program/source/document research | `allowed` for publicly available material under applicable site/service terms; no active probing | TODO | Read named public materials, advisories, CVEs, prior audits, and comparable incidents | Do not collect private/user data; respect provider/site limits | Official source URLs and checked date: TODO |
+| AUTH-002 | Full-spectrum offline source review, builds, and isolated local tests | `allowed` — workspace-owner standing approval covers all local non-destructive testing techniques on the exact in-scope target source/artifact unless program rules explicitly exclude a code path or method | TODO | Static/taint analysis, unit/integration, property-based & stateful invariant fuzzing, symbolic execution, differential/mutation tests, boundary/encoding/duplicate inputs, concurrency/race/ordering tests, synthetic multi-step exploit chains; synthetic roles/assets only | Isolated local execution; no external requests unless separately listed; mock excluded dependencies; no production state change | Workspace-owner standing approval plus current program rules: TODO |
+| AUTH-003 | Local fork, emulator, or local network backed by a remote data provider | `conditional` — once program rules for deployed code/oracles/third-party deps and provider terms are confirmed, run full local fuzzing, state overrides, invariant tests, and multi-step chains with no per-case prompts | TODO | Full local fork/simulator methods and synthetic local identities; fall back to local mocks for any excluded dependency | Provider/rate/block/data limits and cleanup: TODO | Program source and provider terms checked: TODO |
+| AUTH-004 | Target-operated public/shared testnet or staging | `conditional` — once verified in-scope under current program/engagement rules, use the **full authorized testing breadth** (functional, edge-case, multi-role, fuzzing, synthetic chains) without redundant per-test grants | TODO | Record all permitted methods/actions and test identities: TODO | Record explicit program limits, data boundary, cleanup: TODO | TODO |
 | AUTH-005 | Production read-only queries | **pending until the read grant below is complete** | TODO | TODO | TODO | TODO |
 | AUTH-006 | Active security testing/probing of production, including non-mutating probes, fuzzing, or exploit sequences | **pending unless the controlling program and written target-owner authorization name the exact activity** | TODO | TODO | TODO | TODO |
 | AUTH-007 | Production writes, transactions, real-fund movement, or persistent state changes | **prohibited** | Any production target | None | Never perform | This template and engagement rules |
 | AUTH-008 | Active testing of third-party services/contracts/assets | **pending unless separately authorized** | TODO | TODO | TODO | Separate owner/program authorization required |
+
+### Maximum-depth local testing techniques (enabled under AUTH-002)
+
+Unless explicitly excluded by the target's controlling program rules, apply **every relevant technique** locally against unmodified baseline source in `target/` (using synthetic identities/assets and mocks for restricted external dependencies):
+
+- **Static and dataflow review:** Entry points, caller authorization, trust boundaries, tainted sinks, parsers, cryptography, deserialization, and configuration defaults.
+- **Unit and integration harnesses:** Direct reproduction of target code paths with positive and negative control cases proving harness reachability.
+- **Boundary, encoding, and duplicate inputs:** Empty, zero, max/min, overflow/underflow, rounding, Unicode/normalization, path/URL parsing, and duplicate/replayed identifiers.
+- **Property-based and stateful invariant fuzzing:** Long-sequence randomized state transitions checking conservation, access-control, monotonicity, and isolation invariants.
+- **Concurrency, ordering, and failure injection:** Reentrancy, race conditions, out-of-order delivery, retries, timeouts, partial writes, and rollback behavior.
+- **Differential and lifecycle testing:** Comparing behavior across roles, configurations, upgrades, initialization states, feature flags, and compiler/dependency versions.
+- **Multi-step exploit chains:** Combining low-severity behaviors, cross-component state leaks, or ordering flaws into realistic end-to-end security-boundary violations.
+- **Synthetic mock fallbacks:** When a deployed dependency, oracle, or third-party service cannot be called directly, reproduce the target's handling locally with faithful synthetic mocks.
 
 ### Local source work and forks
 

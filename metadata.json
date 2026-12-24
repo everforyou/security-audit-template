@@ -1,0 +1,5 @@
+{
+  "name": "Security Audit Workspace",
+  "description": "Local-first security audit workspace for managing scope authorization, hypotheses, immutable evidence runs, findings, and submission templates.",
+  "requestFramePermissions": []
+}
