@@ -1,6 +1,6 @@
 # [Target name] — local-first security audit
 
-A small, dependency-free **one-target** workspace for Codex or a human researcher. The repository is a documentation/evidence scaffold, not a scanner or a remote-testing authorization. Use the target's own development tools for builds and PoCs; no GitHub Actions or template-wide runtime is required.
+A **one-target** security audit workspace for a researcher or AI assistant. The Markdown/YAML scaffold stays usable on its own with no template-wide runtime, and also includes an optional browser-based workspace (`server.ts` and `src/`) on port 3000 for managing scope authorization, hypotheses, immutable evidence runs, findings, and reports. It is not a remote scanner or a remote-testing authorization.
 
 ## Target metadata
 
@@ -34,6 +34,18 @@ A small, dependency-free **one-target** workspace for Codex or a human researche
 ~~~
 
 The evidence-run helper only creates a unique local manifest folder; it **does not execute a PoC** or contact an external target. See [evidence/README.md](evidence/README.md).
+
+## Optional web workspace
+
+To browse and edit `SCOPE.md`, `research/STATUS.md`, hypotheses (pre-populated with `C-01`–`C-07` coverage plans), findings, submission templates, and workspace files in a browser—and prepare timestamped evidence manifests via `scripts/new-evidence-run.sh`:
+
+~~~sh
+npm install
+npm run dev    # Starts the local workspace on http://localhost:3000
+npm run build  # Builds production frontend assets
+~~~
+
+Under `AUTH-002` in [SCOPE.md](SCOPE.md), all eight non-destructive local testing techniques (static/dataflow review, unit/integration harnesses, boundary/encoding/duplicate inputs, property-based/stateful invariant fuzzing, concurrency/ordering/failure injection, differential/lifecycle testing, synthetic multi-step exploit chains, and synthetic mock fallbacks) are enabled by default for exact in-scope target source. Production writes, real-fund movement, unauthorized third-party testing, and unapproved production queries remain strictly gated.
 
 ## Where information lives
 
